@@ -15,6 +15,7 @@ def wrap_byte(byte: int):
 last_one = 0
 last_two = 0
 video = json.loads(Path('data.json').read_text())
+
 # channel[points[point]]
 output_stage_one: list[list[int]] = [[],[]]
 for frame_index, frame in enumerate(video):
@@ -26,8 +27,8 @@ for frame_index, frame in enumerate(video):
             if point_index == 0:
                 output_stage_one[0].append(wrap_byte(last_one))
                 output_stage_one[1].append(wrap_byte(last_two))  
-                output_stage_one[0].append(wrap_byte(output_one))
-                output_stage_one[1].append(wrap_byte(output_two))  
+                output_stage_one[0].append(wrap_byte(set_bit_visible(output_one)))
+                output_stage_one[1].append(wrap_byte(output_two))
             else:
                 # draw main line of the contour
                 output_stage_one[0].append(wrap_byte(set_bit_visible(output_one)))
@@ -39,6 +40,7 @@ for frame_index, frame in enumerate(video):
             if point_index+1 == len(contour):
                 output_stage_one[0].append(wrap_byte(set_bit_visible(convert_7_bit(contour[0][0]))))
                 output_stage_one[1].append(wrap_byte(convert_7_bit(contour[0][1])))
+                
                 last_one = convert_7_bit(contour[0][0])
                 last_two = convert_7_bit(contour[0][1])
                 if contour_index+1 == len(frame):
